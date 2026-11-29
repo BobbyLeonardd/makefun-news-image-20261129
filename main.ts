@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(fileURLToPath(import.meta.url));
 const target = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? '/output';
 const page = join(root, 'entry.png');
+const delivered = join(target, 'entry.png');
 
-copyFileSync(page, join(target, 'entry.png'));
-console.log(`wrote ${join(target, 'entry.png')} (${statSync(page).size} bytes)`);
+copyFileSync(page, delivered);
+console.log(`wrote ${delivered} (${statSync(page).size} bytes)`);
